@@ -40,6 +40,7 @@ ohos_shared_library("data_mining_client") {
   }
 
   sources = [
+    "src/control/scene_etl_control.cpp",
     "src/interfaces/context.cpp",
     "src/interfaces/data.cpp",
     "src/model/pipeline_description.cpp",
@@ -71,8 +72,12 @@ ohos_shared_library("data_mining_client") {
 
   external_deps = [
     "hilog:libhilog",
+    "ipc:ipc_core",
     "json:nlohmann_json_static",
     "kv_store:datamgr_common",
+    "kv_store:distributeddata_inner",
+    "safwk:system_ability_fwk",
+    "samgr:samgr_proxy",
   ]
 
   subsystem_name = "distributeddatamgr"

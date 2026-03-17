@@ -22,6 +22,7 @@
 #include "interfaces/data.h"
 #include "interfaces/operator.h"
 #include "interfaces/payload.h"
+#include "scene_etl_control.h"
 #include "interfaces/sink.h"
 #include "interfaces/source.h"
 
