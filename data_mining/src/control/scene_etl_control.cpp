@@ -18,10 +18,10 @@
 
 #include <mutex>
 
+#include "hilog/log.h"
 #include "if_system_ability_manager.h"
 #include "ikvstore_data_service.h"
 #include "iservice_registry.h"
-#include "log_print.h"
 #include "message_option.h"
 #include "message_parcel.h"
 #include "runtime/transport_types.h"
@@ -33,6 +33,15 @@ constexpr int32_t LOAD_SA_TIMEOUT = 5000;
 constexpr int32_t IPC_SUCCESS = 0;
 constexpr const char *FEATURE_NAME = "data_mining";
 constexpr char16_t FEATURE_DESCRIPTOR[] = u"OHOS.DistributedData.ServiceProxy";
+constexpr OHOS::HiviewDFX::HiLogLabel DATA_MINING_LABEL = { LOG_CORE, 0xD001614, "UDMF" };
+
+#define DATA_MINING_LOGE(fmt, ...)                                                   \
+    do {                                                                             \
+        if (HiLogIsLoggable(DATA_MINING_LABEL.domain, LOG_TAG, LOG_ERROR)) {         \
+            ((void)HILOG_IMPL(DATA_MINING_LABEL.type, LOG_ERROR, DATA_MINING_LABEL.domain, LOG_TAG, \
+                "%{public}s: " fmt, __FUNCTION__, ##__VA_ARGS__));                   \
+        }                                                                            \
+    } while (0)
 
 class SceneEtlController final {
 public:
@@ -55,7 +64,7 @@ private:
 
         auto manager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
         if (manager == nullptr) {
-            ZLOGE("system ability manager is null");
+            DATA_MINING_LOGE("system ability manager is null");
             return nullptr;
         }
 
@@ -64,7 +73,7 @@ private:
             remote = manager->LoadSystemAbility(DISTRIBUTED_KV_DATA_SERVICE_ABILITY_ID, LOAD_SA_TIMEOUT);
         }
         if (remote == nullptr) {
-            ZLOGE("load ddms sa failed");
+            DATA_MINING_LOGE("load ddms sa failed");
             return nullptr;
         }
 
@@ -85,7 +94,7 @@ private:
 
         featureRemote_ = service->GetFeatureInterface(FEATURE_NAME);
         if (featureRemote_ == nullptr) {
-            ZLOGE("get data_mining feature remote failed");
+            DATA_MINING_LOGE("get data_mining feature remote failed");
         }
         return featureRemote_;
     }
@@ -106,7 +115,7 @@ private:
 
         int32_t status = remote->SendRequest(static_cast<uint32_t>(code), data, reply, option);
         if (status != IPC_SUCCESS) {
-            ZLOGE("send scene request failed, code:%{public}u, status:%{public}d",
+            DATA_MINING_LOGE("send scene request failed, code:%{public}u, status:%{public}d",
                 static_cast<uint32_t>(code), status);
             return DATA_MINING_ERROR;
         }
@@ -148,3 +157,5 @@ int32_t DisableSceneEtl(const std::string &scene)
     return controller.DisableScene(scene);
 }
 } // namespace OHOS::DataMining
+
+#undef DATA_MINING_LOGE

@@ -12,7 +12,10 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-import("//foundation/distributeddatamgr/datamgr_service/datamgr_service.gni")
+
+if (!defined(datamgr_service_data_mining_etl)) {
+  datamgr_service_data_mining_etl = true
+}
 
 group("build_module") {
   deps = []
@@ -23,10 +26,7 @@ group("build_module") {
 
 config("data_mining_client_public_config") {
   visibility = [ ":*" ]
-  include_dirs = [
-    "include",
-    "${data_service_path}/framework/include",
-  ]
+  include_dirs = [ "include" ]
 }
 
 ohos_shared_library("data_mining_client") {
@@ -63,18 +63,13 @@ ohos_shared_library("data_mining_client") {
     "-Oz",
   ]
 
-  cflags_cc = [
-    "-fvisibility=hidden",
-    "-Oz",
-  ]
-
-  deps = [ "${data_service_path}/framework:distributeddatasvcfwk" ]
+  cflags_cc = [ "-Oz" ]
 
   external_deps = [
     "hilog:libhilog",
     "ipc:ipc_core",
     "json:nlohmann_json_static",
-    "kv_store:datamgr_common",
+    "kv_store:distributeddata_mgr",
     "kv_store:distributeddata_inner",
     "safwk:system_ability_fwk",
     "samgr:samgr_proxy",
