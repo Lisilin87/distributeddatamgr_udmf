@@ -13,13 +13,13 @@
 
 import("//build/ohos.gni")
 
-if (!defined(datamgr_service_data_mining_etl)) {
-  datamgr_service_data_mining_etl = true
+if (!defined(datamgr_service_data_mining)) {
+  datamgr_service_data_mining = true
 }
 
 group("build_module") {
   deps = []
-  if (datamgr_service_data_mining_etl) {
+  if (datamgr_service_data_mining) {
     deps += [ ":data_mining_client" ]
   }
 }
@@ -40,7 +40,7 @@ ohos_shared_library("data_mining_client") {
   }
 
   sources = [
-    "src/control/scene_etl_control.cpp",
+    "src/control/scene_data_mining_control.cpp",
     "src/interfaces/context.cpp",
     "src/interfaces/data.cpp",
     "src/model/pipeline_description.cpp",

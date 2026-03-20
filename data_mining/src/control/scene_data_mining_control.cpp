@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "SceneEtlCtrl"
-#include "scene_etl_control.h"
+#define LOG_TAG "SceneDataMiningCtrl"
+#include "scene_data_mining_control.h"
 
 #include <mutex>
 
@@ -43,16 +43,16 @@ constexpr OHOS::HiviewDFX::HiLogLabel DATA_MINING_LABEL = { LOG_CORE, 0xD001614,
         }                                                                            \
     } while (0)
 
-class SceneEtlController final {
+class SceneDataMiningController final {
 public:
     int32_t EnableScene(const std::string &scene)
     {
-        return SendRequest(SceneEtlRequestCode::ENABLE_SCENE, scene);
+        return SendRequest(SceneDataMiningRequestCode::ENABLE_SCENE, scene);
     }
 
     int32_t DisableScene(const std::string &scene)
     {
-        return SendRequest(SceneEtlRequestCode::DISABLE_SCENE, scene);
+        return SendRequest(SceneDataMiningRequestCode::DISABLE_SCENE, scene);
     }
 
 private:
@@ -99,7 +99,7 @@ private:
         return featureRemote_;
     }
 
-    int32_t SendRequestInnerLocked(SceneEtlRequestCode code, const std::string &scene)
+    int32_t SendRequestInnerLocked(SceneDataMiningRequestCode code, const std::string &scene)
     {
         auto remote = GetFeatureRemoteLocked();
         if (remote == nullptr) {
@@ -122,7 +122,7 @@ private:
         return reply.ReadInt32();
     }
 
-    int32_t SendRequest(SceneEtlRequestCode code, const std::string &scene)
+    int32_t SendRequest(SceneDataMiningRequestCode code, const std::string &scene)
     {
         if (scene.empty()) {
             return DATA_MINING_ERROR;
@@ -145,15 +145,15 @@ private:
 };
 } // namespace
 
-int32_t EnableSceneEtl(const std::string &scene)
+int32_t EnableSceneDataMining(const std::string &scene)
 {
-    static SceneEtlController controller;
+    static SceneDataMiningController controller;
     return controller.EnableScene(scene);
 }
 
-int32_t DisableSceneEtl(const std::string &scene)
+int32_t DisableSceneDataMining(const std::string &scene)
 {
-    static SceneEtlController controller;
+    static SceneDataMiningController controller;
     return controller.DisableScene(scene);
 }
 } // namespace OHOS::DataMining

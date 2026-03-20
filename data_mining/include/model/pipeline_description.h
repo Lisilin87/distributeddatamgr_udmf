@@ -23,7 +23,7 @@
 #include "serializable/serializable.h"
 
 namespace OHOS::DataMining {
-// 订阅型 source 的静态配置。DDMS 侧据此完成 topic 订阅，并把数据回调转发给 ETL SA。
+// 订阅型 source 的静态配置。DDMS 侧据此完成 topic 订阅，并把数据回调转发给数据挖掘SA。
 struct SourceSubscription final : public OHOS::DistributedData::Serializable {
     std::string sourceName;
     std::string topic;
@@ -71,7 +71,7 @@ struct OpNode final : public OHOS::DistributedData::Serializable {
     bool Unmarshal(const json &node) override;
 };
 
-// pipeline 的完整描述。DDMS 负责解析和触发，ETL SA 负责根据 tree 做运行时执行。
+// pipeline 的完整描述。DDMS 负责解析和触发，数据挖掘SA 负责根据 tree 做运行时执行。
 struct PipelineDescription final : public OHOS::DistributedData::Serializable {
     std::string name;
     std::vector<std::string> scene;

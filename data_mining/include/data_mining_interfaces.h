@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_ETL_INTERFACES_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_ETL_INTERFACES_H
+#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_H
+#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_H
 
 #include "interfaces/async_notifier.h"
 #include "interfaces/basic_value.h"
@@ -22,8 +22,8 @@
 #include "interfaces/data.h"
 #include "interfaces/operator.h"
 #include "interfaces/payload.h"
-#include "scene_etl_control.h"
+#include "scene_data_mining_control.h"
 #include "interfaces/sink.h"
 #include "interfaces/source.h"
 
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_ETL_INTERFACES_H
+#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_H

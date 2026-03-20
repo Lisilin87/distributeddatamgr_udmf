@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_ETL_CONTROL_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_ETL_CONTROL_H
+#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_DATA_MINING_CONTROL_H
+#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_DATA_MINING_CONTROL_H
 
 #include <cstdint>
 #include <string>
@@ -26,15 +26,15 @@ namespace OHOS::DataMining {
 #define DATA_MINING_API
 #endif
 
-enum class SceneEtlRequestCode : uint32_t {
+enum class SceneDataMiningRequestCode : uint32_t {
     ENABLE_SCENE = 1,
     DISABLE_SCENE,
 };
 
-DATA_MINING_API int32_t EnableSceneEtl(const std::string &scene);
-DATA_MINING_API int32_t DisableSceneEtl(const std::string &scene);
+DATA_MINING_API int32_t EnableSceneDataMining(const std::string &scene);
+DATA_MINING_API int32_t DisableSceneDataMining(const std::string &scene);
 } // namespace OHOS::DataMining
 
 #undef DATA_MINING_API
 
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_ETL_CONTROL_H
+#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_SCENE_DATA_MINING_CONTROL_H

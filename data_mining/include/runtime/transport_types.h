@@ -20,6 +20,8 @@
 #include <vector>
 
 #include "interfaces/basic_value.h"
+#include "model/pipeline_description.h"
+#include "model/plugin_description.h"
 #include "serializable/serializable.h"
 
 namespace OHOS::DataMining {
@@ -49,6 +51,8 @@ struct DispatchRequest final : public OHOS::DistributedData::Serializable {
     std::string contextData;
     std::string contextParameters;
     TransportValue value;
+    std::vector<PluginDescription> plugins;
+    PipelineDescription pipeline;
 
     bool Marshal(json &node) const override;
     bool Unmarshal(const json &node) override;

@@ -40,6 +40,8 @@ bool DispatchRequest::Marshal(json &node) const
     SetValue(node[GET_NAME(contextData)], contextData);
     SetValue(node[GET_NAME(contextParameters)], contextParameters);
     SetValue(node[GET_NAME(value)], value);
+    SetValue(node[GET_NAME(plugins)], plugins);
+    SetValue(node[GET_NAME(pipeline)], pipeline);
     return true;
 }
 
@@ -51,6 +53,8 @@ bool DispatchRequest::Unmarshal(const json &node)
     GetValue(node, GET_NAME(contextData), contextData);
     GetValue(node, GET_NAME(contextParameters), contextParameters);
     GetValue(node, GET_NAME(value), value);
+    GetValue(node, GET_NAME(plugins), plugins);
+    GetValue(node, GET_NAME(pipeline), pipeline);
     return true;
 }
 

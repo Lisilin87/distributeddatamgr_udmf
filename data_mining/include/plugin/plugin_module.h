@@ -21,7 +21,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "etl_interfaces.h"
+#include "data_mining_interfaces.h"
 
 namespace OHOS::DataMining {
 struct PluginModule final {
