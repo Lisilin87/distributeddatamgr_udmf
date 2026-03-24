@@ -20,7 +20,7 @@ if (!defined(datamgr_service_data_mining)) {
 group("build_module") {
   deps = []
   if (datamgr_service_data_mining) {
-    deps += [ ":data_mining_client" ]
+    deps += [ ":operator_define" ]
   }
 }
 
@@ -29,7 +29,7 @@ config("data_mining_client_public_config") {
   include_dirs = [ "include" ]
 }
 
-ohos_shared_library("data_mining_client") {
+ohos_shared_library("operator_define") {
   branch_protector_ret = "pac_ret"
   sanitize = {
     ubsan = true
@@ -40,16 +40,10 @@ ohos_shared_library("data_mining_client") {
   }
 
   sources = [
-    "src/control/scene_data_mining_control.cpp",
     "src/interfaces/context.cpp",
     "src/interfaces/data.cpp",
-    "src/model/pipeline_description.cpp",
-    "src/model/plugin_description.cpp",
     "src/plugin/plugin_module.cpp",
-    "src/runtime/endpoint_config.cpp",
-    "src/runtime/plugin_loader.cpp",
-    "src/runtime/plugin_registry.cpp",
-    "src/runtime/transport_types.cpp",
+    "src/plugin/plugin_registry.cpp",
   ]
 
   configs = [ ":data_mining_client_public_config" ]
@@ -66,13 +60,7 @@ ohos_shared_library("data_mining_client") {
   cflags_cc = [ "-Oz" ]
 
   external_deps = [
-    "hilog:libhilog",
-    "ipc:ipc_core",
     "json:nlohmann_json_static",
-    "kv_store:distributeddata_mgr",
-    "kv_store:distributeddata_inner",
-    "safwk:system_ability_fwk",
-    "samgr:samgr_proxy",
   ]
 
   subsystem_name = "distributeddatamgr"

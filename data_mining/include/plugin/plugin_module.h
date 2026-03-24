@@ -20,8 +20,9 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
-
-#include "data_mining_interfaces.h"
+#include "interfaces/operator.h"
+#include "interfaces/sink.h"
+#include "interfaces/source.h"
 
 namespace OHOS::DataMining {
 struct PluginModule final {

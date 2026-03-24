@@ -58,10 +58,9 @@
       ],
       "inner_kits": [
         {
-          "name": "//foundation/distributeddatamgr/udmf/data_mining:data_mining_client",
+          "name": "//foundation/distributeddatamgr/udmf/data_mining:operator_define",
           "header": {
             "header_files": [
-              "etl_interfaces.h",
               "interfaces/async_notifier.h",
               "interfaces/basic_value.h",
               "interfaces/context.h",
@@ -70,8 +69,6 @@
               "interfaces/payload.h",
               "interfaces/sink.h",
               "interfaces/source.h",
-              "model/pipeline_description.h",
-              "model/plugin_description.h",
               "plugin/plugin_export.h",
               "plugin/plugin_module.h"
             ],

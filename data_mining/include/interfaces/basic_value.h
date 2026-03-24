@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "interfaces/data.h"
-#include "serializable/serializable.h"
+#include "../../../../datamgr_service/services/data_mining_service/include/serializable/serializable.h"
 
 namespace OHOS::DataMining {
 using Json = OHOS::DistributedData::Serializable::json;

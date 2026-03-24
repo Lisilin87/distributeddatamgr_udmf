@@ -19,7 +19,7 @@
 #include <memory>
 
 #include "plugin/plugin_module.h"
-#include "runtime/plugin_registry.h"
+#include "plugin/plugin_registry.h"
 
 namespace OHOS::DataMining {
 using BuildPluginModule = std::shared_ptr<PluginModule>(*)();
