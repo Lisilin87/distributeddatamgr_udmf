@@ -21,7 +21,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "plugin/plugin_module.h"
+#include "plugin_module.h"
 
 namespace OHOS::DataMining {
 class PluginRegistry final {

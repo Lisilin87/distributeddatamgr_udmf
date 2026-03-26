@@ -13,24 +13,28 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H
+#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SOURCE_H
+#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SOURCE_H
 
 #include <cstdint>
 #include <memory>
 #include <string>
 
-#include "interfaces/async_notifier.h"
+#include "async_notifier.h"
 
 namespace OHOS::DataMining {
-class Operator {
+class Source {
 public:
-    virtual ~Operator() = default;
+    virtual ~Source() = default;
 
     virtual std::string GetName() const = 0;
-    virtual int32_t Process(std::shared_ptr<Context> context, std::shared_ptr<DataValue> input,
+    virtual int32_t OnInitialize() = 0;
+    virtual int32_t Trigger(std::shared_ptr<Context> context, std::shared_ptr<AsyncNotifier> notifier) = 0;
+    virtual int32_t Subscribe(const std::string &topic, std::shared_ptr<Context> context,
         std::shared_ptr<AsyncNotifier> notifier) = 0;
+    virtual int32_t Unsubscribe(const std::string &topic, std::shared_ptr<Context> context) = 0;
+    virtual int32_t OnStop() = 0;
 };
 } // namespace OHOS::DataMining
 
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H
+#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SOURCE_H

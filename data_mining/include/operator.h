@@ -13,16 +13,24 @@
  * limitations under the License.
  */
 
-#include "interfaces/data.h"
+#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H
+#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H
+
+#include <cstdint>
+#include <memory>
+#include <string>
+
+#include "async_notifier.h"
 
 namespace OHOS::DataMining {
-int32_t DataValue::QueryInterface(DataTypeId iid, void *&impl)
-{
-    if (iid == TypeId) {
-        impl = static_cast<DataValue *>(this);
-        return DATA_MINING_QUERY_OK;
-    }
-    impl = nullptr;
-    return DATA_MINING_QUERY_NOT_FOUND;
-}
+class Operator {
+public:
+    virtual ~Operator() = default;
+
+    virtual std::string GetName() const = 0;
+    virtual int32_t Process(std::shared_ptr<Context> context, std::shared_ptr<DataValue> input,
+        std::shared_ptr<AsyncNotifier> notifier) = 0;
+};
 } // namespace OHOS::DataMining
+
+#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_OPERATOR_H

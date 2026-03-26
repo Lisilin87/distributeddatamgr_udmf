@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "plugin/plugin_module.h"
+#include "plugin_module.h"
 
 namespace OHOS::DataMining {
 void PluginModule::AddSource(const std::string &name, SourceFactory factory)

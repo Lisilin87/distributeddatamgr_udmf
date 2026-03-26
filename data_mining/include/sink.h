@@ -13,23 +13,24 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_ASYNC_NOTIFIER_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_ASYNC_NOTIFIER_H
+#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H
+#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H
 
+#include <cstdint>
 #include <memory>
 #include <string>
 
-#include "interfaces/context.h"
-#include "interfaces/data.h"
+#include "context.h"
+#include "data.h"
 
 namespace OHOS::DataMining {
-class AsyncNotifier {
+class Sink {
 public:
-    virtual ~AsyncNotifier() = default;
+    virtual ~Sink() = default;
 
-    virtual void Notify(std::shared_ptr<Context> context, const std::string &topic,
-        std::shared_ptr<DataValue> data) = 0;
+    virtual std::string GetName() const = 0;
+    virtual int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<DataValue> data) = 0;
 };
 } // namespace OHOS::DataMining
 
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_ASYNC_NOTIFIER_H
+#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H

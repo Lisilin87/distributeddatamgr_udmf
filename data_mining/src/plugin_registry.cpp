@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "plugin/plugin_registry.h"
+#include "plugin_registry.h"
 
 namespace OHOS::DataMining {
 namespace {

@@ -45,7 +45,9 @@
         "selinux_adapter",
         "libuv",
         "libxml2",
-	      "runtime_core"
+	      "runtime_core",
+        "JSON",
+        "json"
       ]
     },
     "build": {
@@ -54,23 +56,22 @@
         "//foundation/distributeddatamgr/udmf/interfaces/components:udmfcomponents",
         "//foundation/distributeddatamgr/udmf/conf:utd_conf",
         "//foundation/distributeddatamgr/udmf/interfaces/taihe:udmf_taihe",
-        "//foundation/distributeddatamgr/udmf/interfaces/taihe/ets:udmf_components_ets"
+        "//foundation/distributeddatamgr/udmf/interfaces/taihe/ets:udmf_components_ets",
+        "//foundation/distributeddatamgr/udmf/data_mining:operator_define"
       ],
       "inner_kits": [
         {
           "name": "//foundation/distributeddatamgr/udmf/data_mining:operator_define",
           "header": {
             "header_files": [
-              "interfaces/async_notifier.h",
-              "interfaces/basic_value.h",
-              "interfaces/context.h",
-              "interfaces/data.h",
-              "interfaces/operator.h",
-              "interfaces/payload.h",
-              "interfaces/sink.h",
-              "interfaces/source.h",
-              "plugin/plugin_export.h",
-              "plugin/plugin_module.h"
+              "async_notifier.h",
+              "context.h",
+              "data.h",
+              "operator.h",
+              "sink.h",
+              "source.h",
+              "plugin_export.h",
+              "plugin_module.h"
             ],
             "header_base":"//foundation/distributeddatamgr/udmf/data_mining/include"
           }

@@ -13,23 +13,30 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_PAYLOAD_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_PAYLOAD_H
-
-#include <memory>
-#include <vector>
-
-#include "interfaces/data.h"
+#include "context.h"
 
 namespace OHOS::DataMining {
-class IRecordBatchView : public virtual DataValue {
-public:
-    static constexpr DataTypeId TypeId = 0x444D0103U;
+Context::Context(std::string data) : data_(std::move(data))
+{
+}
 
-    ~IRecordBatchView() override = default;
+void Context::SetData(std::string data)
+{
+    data_ = std::move(data);
+}
 
-    virtual const std::vector<std::shared_ptr<DataValue>> &GetItems() const = 0;
-};
+const std::string &Context::GetData() const
+{
+    return data_;
+}
+
+void Context::SetParameters(std::string parameters)
+{
+    parameters_ = std::move(parameters);
+}
+
+const std::string &Context::GetParameters() const
+{
+    return parameters_;
+}
 } // namespace OHOS::DataMining
-
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_PAYLOAD_H

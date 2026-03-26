@@ -17,12 +17,11 @@
 #define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_PLUGIN_PLUGIN_MODULE_H
 
 #include <functional>
-#include <memory>
-#include <string>
 #include <unordered_map>
-#include "interfaces/operator.h"
-#include "interfaces/sink.h"
-#include "interfaces/source.h"
+
+#include "operator.h"
+#include "sink.h"
+#include "source.h"
 
 namespace OHOS::DataMining {
 struct PluginModule final {

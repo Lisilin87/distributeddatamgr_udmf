@@ -30,6 +30,17 @@ config("data_mining_client_public_config") {
 }
 
 ohos_shared_library("operator_define") {
+  include_dirs = [
+    "./include",
+  ]
+
+  sources = [
+    "src/context.cpp",
+    "src/data.cpp",
+    "src/plugin_module.cpp",
+    "src/plugin_registry.cpp",
+  ]
+
   branch_protector_ret = "pac_ret"
   sanitize = {
     ubsan = true
@@ -38,13 +49,6 @@ ohos_shared_library("operator_define") {
     cfi_cross_dso = true
     debug = false
   }
-
-  sources = [
-    "src/interfaces/context.cpp",
-    "src/interfaces/data.cpp",
-    "src/plugin/plugin_module.cpp",
-    "src/plugin/plugin_registry.cpp",
-  ]
 
   configs = [ ":data_mining_client_public_config" ]
   public_configs = [ ":data_mining_client_public_config" ]
@@ -60,9 +64,11 @@ ohos_shared_library("operator_define") {
   cflags_cc = [ "-Oz" ]
 
   external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
     "json:nlohmann_json_static",
   ]
 
   subsystem_name = "distributeddatamgr"
-  part_name = "datamgr_service"
+  part_name = "udmf"
 }

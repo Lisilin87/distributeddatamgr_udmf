@@ -13,24 +13,16 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H
-#define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H
-
-#include <cstdint>
-#include <memory>
-#include <string>
-
-#include "interfaces/context.h"
-#include "interfaces/data.h"
+#include "data.h"
 
 namespace OHOS::DataMining {
-class Sink {
-public:
-    virtual ~Sink() = default;
-
-    virtual std::string GetName() const = 0;
-    virtual int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<DataValue> data) = 0;
-};
+int32_t DataValue::QueryInterface(DataTypeId iid, void *&impl)
+{
+    if (iid == TYPE_ID) {
+        impl = static_cast<DataValue *>(this);
+        return Status::E_OK;
+    }
+    impl = nullptr;
+    return Status::E_NOT_FOUND;
+}
 } // namespace OHOS::DataMining
-
-#endif // OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_INTERFACES_SINK_H

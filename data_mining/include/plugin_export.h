@@ -18,12 +18,8 @@
 
 #include <memory>
 
-#include "plugin/plugin_module.h"
-#include "plugin/plugin_registry.h"
-
-namespace OHOS::DataMining {
-using BuildPluginModule = std::shared_ptr<PluginModule>(*)();
-}
+#include "plugin_module.h"
+#include "plugin_registry.h"
 
 #define DATA_MINING_REGISTER_MODULE(builder)                                                            \
     namespace {                                                                                         \
@@ -32,13 +28,15 @@ using BuildPluginModule = std::shared_ptr<PluginModule>(*)();
         static std::shared_ptr<OHOS::DataMining::PluginModule> module;                                  \
         return module;                                                                                  \
     }                                                                                                   \
-    __attribute__((constructor)) void RegisterModule()                                                  \
+    static __attribute__((constructor)) void RegisterModule()                                                  \
     {                                                                                                   \
         auto &module = DataMiningModuleHolder();                                                        \
         module = builder();                                                                             \
-        OHOS::DataMining::PluginRegistry::GetInstance().RegisterModule(module);                         \
+        if (module != nullptr) {                                                                        \
+            OHOS::DataMining::PluginRegistry::GetInstance().RegisterModule(module);                     \
+        }                                                                                               \
     }                                                                                                   \
-    __attribute__((destructor)) void UnregisterModule()                                                 \
+    static __attribute__((destructor)) void UnregisterModule()                                                 \
     {                                                                                                   \
         auto &module = DataMiningModuleHolder();                                                        \
         if (module != nullptr) {                                                                        \
