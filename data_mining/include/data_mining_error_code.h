@@ -16,9 +16,7 @@
 #ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_ERROR_CODE_H
 #define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_ERROR_CODE_H
 
-#include <cstdint>
 #include <errors.h>
-#include <string>
 
 namespace OHOS::DataMining {
 enum {

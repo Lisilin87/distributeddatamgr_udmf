@@ -13,27 +13,51 @@
  * limitations under the License.
  */
 
-#include <set>
+#define LOG_TAG "DmDemoSubSrc"
 
-#include "interfaces/basic_value.h"
-#include "plugin/plugin_export.h"
+#include <string>
+#include <utility>
+
+#include "hilog/log.h"
+#include "plugin_export.h"
 
 namespace OHOS::DataMining::Demo {
 namespace {
 constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoSubSrc" };
+
+class DemoSubscribeValue final : public DataValue {
+public:
+    static constexpr DataTypeId TYPE_ID = 0x444D2001U;
+
+    explicit DemoSubscribeValue(std::string value) : value_(std::move(value))
+    {
+    }
+
+    int32_t QueryInterface(DataTypeId iid, void *&impl) override
+    {
+        if (iid == TYPE_ID) {
+            impl = static_cast<DemoSubscribeValue *>(this);
+            return Status::E_OK;
+        }
+        return DataValue::QueryInterface(iid, impl);
+    }
+
+private:
+    std::string value_;
+};
 }
 
-class NotificationSource final : public Source {
+class DemoSubscribeSource final : public Source {
 public:
     std::string GetName() const override
     {
-        return "notification_source";
+        return "demo_subscribe_source";
     }
 
     int32_t OnInitialize() override
     {
-        topics_.clear();
         return E_OK;
     }
 
@@ -50,36 +74,31 @@ public:
         if (notifier == nullptr) {
             return E_ERROR;
         }
-        topics_.insert(topic);
-        notifier->Notify(context, topic,
-            std::make_shared<StringValue>("title=Taxi matched;etaMinutes=2;pickup=zhongshan_park"));
+        OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo subscribe source fired");
+        notifier->Notify(context, topic, std::make_shared<DemoSubscribeValue>("demo_subscribe_payload"));
         return E_OK;
     }
 
     int32_t Unsubscribe(const std::string &topic, std::shared_ptr<Context> context) override
     {
+        (void)topic;
         (void)context;
-        topics_.erase(topic);
         return E_OK;
     }
 
     int32_t OnStop() override
     {
-        topics_.clear();
         return E_OK;
     }
-
-private:
-    std::set<std::string> topics_;
 };
 
-std::shared_ptr<PluginModule> BuildModule()
+std::shared_ptr<PluginModule> BuildSubscribeSourceModule()
 {
     auto module = std::make_shared<PluginModule>();
-    module->moduleName = "libnotification_source_plugin.so";
-    module->AddSource("notification_source", []() { return std::make_shared<NotificationSource>(); });
+    module->moduleName = "libdemo_subscribe_source_plugin.so";
+    module->AddSource("demo_subscribe_source", []() { return std::make_shared<DemoSubscribeSource>(); });
     return module;
 }
 } // namespace OHOS::DataMining::Demo
 
-DATA_MINING_REGISTER_MODULE(OHOS::DataMining::Demo::BuildModule)
+DATA_MINING_REGISTER_MODULE(OHOS::DataMining::Demo::BuildSubscribeSourceModule)

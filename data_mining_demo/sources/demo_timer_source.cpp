@@ -13,20 +13,47 @@
  * limitations under the License.
  */
 
-#include "interfaces/basic_value.h"
-#include "plugin/plugin_export.h"
+#define LOG_TAG "DmDemoTimerSrc"
+
+#include <string>
+#include <utility>
+
+#include "hilog/log.h"
+#include "plugin_export.h"
 
 namespace OHOS::DataMining::Demo {
 namespace {
 constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoTimerSrc" };
+
+class DemoTimerValue final : public DataValue {
+public:
+    static constexpr DataTypeId TYPE_ID = 0x444D2001U;
+
+    explicit DemoTimerValue(std::string value) : value_(std::move(value))
+    {
+    }
+
+    int32_t QueryInterface(DataTypeId iid, void *&impl) override
+    {
+        if (iid == TYPE_ID) {
+            impl = static_cast<DemoTimerValue *>(this);
+            return Status::E_OK;
+        }
+        return DataValue::QueryInterface(iid, impl);
+    }
+
+private:
+    std::string value_;
+};
 }
 
-class CalendarSource final : public Source {
+class DemoTimerSource final : public Source {
 public:
     std::string GetName() const override
     {
-        return "calendar_source";
+        return "demo_timer_source";
     }
 
     int32_t OnInitialize() override
@@ -39,13 +66,8 @@ public:
         if (notifier == nullptr) {
             return E_ERROR;
         }
-        Json payload = {
-            { "event", "morning train" },
-            { "startTime", "2026-03-08T08:30:00+08:00" },
-            { "destination", "hongqiao_station" },
-            { "scene", "one_touch_taxi" }
-        };
-        notifier->Notify(context, "calendar.daily", std::make_shared<JsonValue>(std::move(payload)));
+        OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo timer source fired");
+        notifier->Notify(context, "demo.timer.tick", std::make_shared<DemoTimerValue>("demo_timer_payload"));
         return E_OK;
     }
 
@@ -71,13 +93,13 @@ public:
     }
 };
 
-std::shared_ptr<PluginModule> BuildModule()
+std::shared_ptr<PluginModule> BuildTimerSourceModule()
 {
     auto module = std::make_shared<PluginModule>();
-    module->moduleName = "libcalendar_source_plugin.so";
-    module->AddSource("calendar_source", []() { return std::make_shared<CalendarSource>(); });
+    module->moduleName = "libdemo_timer_source_plugin.so";
+    module->AddSource("demo_timer_source", []() { return std::make_shared<DemoTimerSource>(); });
     return module;
 }
 } // namespace OHOS::DataMining::Demo
 
-DATA_MINING_REGISTER_MODULE(OHOS::DataMining::Demo::BuildModule)
+DATA_MINING_REGISTER_MODULE(OHOS::DataMining::Demo::BuildTimerSourceModule)

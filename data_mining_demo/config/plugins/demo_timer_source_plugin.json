@@ -1,0 +1,26 @@
+{
+  "ops": [
+    {
+      "name": "demo_timer_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "string",
+        "elements": []
+      }
+    }
+  ],
+  "libs": {
+    "path": "libs/libdemo_timer_source_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

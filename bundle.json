@@ -55,9 +55,9 @@
         "//foundation/distributeddatamgr/udmf:udmf_packages",
         "//foundation/distributeddatamgr/udmf/interfaces/components:udmfcomponents",
         "//foundation/distributeddatamgr/udmf/conf:utd_conf",
-        "//foundation/distributeddatamgr/udmf/interfaces/taihe:udmf_taihe",
-        "//foundation/distributeddatamgr/udmf/interfaces/taihe/ets:udmf_components_ets",
-        "//foundation/distributeddatamgr/udmf/data_mining:operator_define"
+        "//foundation/distributeddatamgr/udmf/data_mining:operator_define",
+        "//foundation/distributeddatamgr/udmf/data_mining_demo:build_module",
+        "//foundation/distributeddatamgr/udmf/data_mining_demo:demo_configs"
       ],
       "inner_kits": [
         {

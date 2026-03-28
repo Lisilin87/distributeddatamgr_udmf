@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "name": "demo_log_sink",
+      "type": "sink",
+      "input": {
+        "typeName": "string",
+        "elements": []
+      },
+      "output": {
+        "typeName": "void",
+        "elements": []
+      }
+    }
+  ],
+  "libs": {
+    "path": "libs/libdemo_log_sink_plugin.so"
+  }
+}
