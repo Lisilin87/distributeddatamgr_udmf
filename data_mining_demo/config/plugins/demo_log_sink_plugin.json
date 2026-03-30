@@ -14,6 +14,6 @@
     }
   ],
   "libs": {
-    "path": "libs/libdemo_log_sink_plugin.so"
+    "path": "libdemo_log_sink_plugin.so"
   }
 }

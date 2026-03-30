@@ -14,7 +14,7 @@
     }
   ],
   "libs": {
-    "path": "libs/libdemo_subscribe_source_plugin.so"
+    "path": "libdemo_subscribe_source_plugin.so"
   },
   "extension": {
     "uri": ""

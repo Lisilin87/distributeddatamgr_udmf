@@ -14,7 +14,7 @@
     }
   ],
   "libs": {
-    "path": "libs/libdemo_timer_source_plugin.so"
+    "path": "libdemo_timer_source_plugin.so"
   },
   "extension": {
     "uri": ""

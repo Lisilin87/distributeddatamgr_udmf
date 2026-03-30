@@ -14,7 +14,7 @@
     }
   ],
   "libs": {
-    "path": "libs/libdemo_normalize_operator_plugin.so"
+    "path": "libdemo_normalize_operator_plugin.so"
   },
   "extension": {
     "uri": ""
