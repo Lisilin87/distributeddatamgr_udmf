@@ -15,9 +15,6 @@
 
 #define LOG_TAG "DmDemoSubSrc"
 
-#include <string>
-#include <utility>
-
 #include "hilog/log.h"
 #include "plugin_export.h"
 
@@ -27,26 +24,6 @@ constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoSubSrc" };
 
-class DemoSubscribeValue final : public DataValue {
-public:
-    static constexpr DataTypeId TYPE_ID = 0x444D2001U;
-
-    explicit DemoSubscribeValue(std::string value) : value_(std::move(value))
-    {
-    }
-
-    int32_t QueryInterface(DataTypeId iid, void *&impl) override
-    {
-        if (iid == TYPE_ID) {
-            impl = static_cast<DemoSubscribeValue *>(this);
-            return Status::E_OK;
-        }
-        return DataValue::QueryInterface(iid, impl);
-    }
-
-private:
-    std::string value_;
-};
 }
 
 class DemoSubscribeSource final : public Source {
@@ -75,7 +52,7 @@ public:
             return E_ERROR;
         }
         OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo subscribe source fired");
-        notifier->Notify(context, topic, std::make_shared<DemoSubscribeValue>("demo_subscribe_payload"));
+        notifier->Notify(context, topic, std::make_shared<DataValue>());
         return E_OK;
     }
 

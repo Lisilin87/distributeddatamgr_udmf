@@ -15,9 +15,6 @@
 
 #define LOG_TAG "DmDemoOp"
 
-#include <string>
-#include <utility>
-
 #include "hilog/log.h"
 #include "plugin_export.h"
 
@@ -27,26 +24,6 @@ constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoOp" };
 
-class DemoOperatorValue final : public DataValue {
-public:
-    static constexpr DataTypeId TYPE_ID = 0x444D2001U;
-
-    explicit DemoOperatorValue(std::string value) : value_(std::move(value))
-    {
-    }
-
-    int32_t QueryInterface(DataTypeId iid, void *&impl) override
-    {
-        if (iid == TYPE_ID) {
-            impl = static_cast<DemoOperatorValue *>(this);
-            return Status::E_OK;
-        }
-        return DataValue::QueryInterface(iid, impl);
-    }
-
-private:
-    std::string value_;
-};
 }
 
 class DemoNormalizeOperator final : public Operator {
@@ -64,7 +41,7 @@ public:
             return E_ERROR;
         }
         OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo operator processed");
-        notifier->Notify(context, "demo.normalized", std::make_shared<DemoOperatorValue>("demo_operator_payload"));
+        notifier->Notify(context, "demo.normalized", std::make_shared<DataValue>());
         return E_OK;
     }
 };
