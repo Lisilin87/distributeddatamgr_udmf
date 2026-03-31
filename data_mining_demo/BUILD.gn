@@ -74,7 +74,6 @@ ohos_shared_library("demo_log_sink_plugin") {
     "hilog:libhilog",
   ]
 
-  module_install_dir = "etc/distributeddata/data_mining/plugins/libs"
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
   output_extension = "so"
@@ -109,7 +108,6 @@ ohos_shared_library("demo_normalize_operator_plugin") {
     "hilog:libhilog",
   ]
 
-  module_install_dir = "etc/distributeddata/data_mining/plugins/libs"
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
   output_extension = "so"
@@ -144,7 +142,6 @@ ohos_shared_library("demo_subscribe_source_plugin") {
     "hilog:libhilog",
   ]
 
-  module_install_dir = "etc/distributeddata/data_mining/plugins/libs"
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
   output_extension = "so"
@@ -179,7 +176,6 @@ ohos_shared_library("demo_timer_source_plugin") {
     "hilog:libhilog",
   ]
 
-  module_install_dir = "etc/distributeddata/data_mining/plugins/libs"
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
   output_extension = "so"

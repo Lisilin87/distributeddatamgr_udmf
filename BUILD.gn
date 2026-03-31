@@ -35,6 +35,7 @@ group("unittest") {
   testonly = true
 
   deps = [
+    "data_mining/test/unittest:unittest",
     "framework/common/test/unittest:unittest",
     "framework/innerkitsimpl/test/unittest:unittest",
     "framework/jskitsimpl/test:stage_unittest",
