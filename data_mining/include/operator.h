@@ -19,16 +19,22 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "async_notifier.h"
 
 namespace OHOS::DataMining {
+struct OperatorInput final {
+    std::string parentName;
+    std::shared_ptr<DataValue> data;
+};
+
 class Operator {
 public:
     virtual ~Operator() = default;
 
     virtual std::string GetName() const = 0;
-    virtual int32_t Process(std::shared_ptr<Context> context, std::shared_ptr<DataValue> input,
+    virtual int32_t Process(std::shared_ptr<Context> context, const std::vector<OperatorInput> &inputs,
         std::shared_ptr<AsyncNotifier> notifier) = 0;
 };
 } // namespace OHOS::DataMining

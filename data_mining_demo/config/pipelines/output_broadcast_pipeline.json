@@ -1,0 +1,54 @@
+{
+  "name": "output_broadcast",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "source_node",
+      "opName": "demo_timer_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "classify_node"
+          }
+        ]
+      },
+      "output": [
+        "raw_payload"
+      ]
+    },
+    {
+      "name": "classify_node",
+      "opName": "demo_normalize_operator",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "log_sink_node"
+          },
+          {
+            "name": "audit_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "classified_payload"
+      ]
+    },
+    {
+      "name": "log_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    },
+    {
+      "name": "audit_sink_node",
+      "opName": "demo_audit_sink",
+      "output": []
+    }
+  ]
+}

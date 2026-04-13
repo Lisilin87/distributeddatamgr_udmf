@@ -33,10 +33,10 @@ public:
         return "demo_normalize_operator";
     }
 
-    int32_t Process(std::shared_ptr<Context> context, std::shared_ptr<DataValue> input,
+    int32_t Process(std::shared_ptr<Context> context, const std::vector<OperatorInput> &inputs,
         std::shared_ptr<AsyncNotifier> notifier) override
     {
-        (void)input;
+        (void)inputs;
         if (notifier == nullptr) {
             return E_ERROR;
         }
