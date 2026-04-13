@@ -68,8 +68,8 @@ public:
         return "dummy_operator";
     }
 
-    int32_t Process(std::shared_ptr<DataMining::Context>, std::shared_ptr<DataMining::DataValue>,
-        std::shared_ptr<DataMining::AsyncNotifier>) override
+    int32_t Process(std::shared_ptr<DataMining::Context>,
+        const std::vector<DataMining::OperatorInput> &, std::shared_ptr<DataMining::AsyncNotifier>) override
     {
         return 0;
     }
