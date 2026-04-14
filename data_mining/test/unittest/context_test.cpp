@@ -28,10 +28,13 @@ HWTEST_F(ContextTest, ContextStoresDataAndParameters001, TestSize.Level1)
     DataMining::Context context("payload");
     EXPECT_EQ(context.GetData(), "payload");
     EXPECT_TRUE(context.GetParameters().empty());
+    EXPECT_TRUE(context.GetInstanceId().empty());
 
     context.SetData("changed");
     context.SetParameters("{\"k\":1}");
+    context.SetInstanceId("instance-1");
     EXPECT_EQ(context.GetData(), "changed");
     EXPECT_EQ(context.GetParameters(), "{\"k\":1}");
+    EXPECT_EQ(context.GetInstanceId(), "instance-1");
 }
 } // namespace OHOS::Test

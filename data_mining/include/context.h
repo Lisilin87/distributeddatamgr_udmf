@@ -29,10 +29,13 @@ public:
     const std::string &GetData() const;
     void SetParameters(std::string parameters);
     const std::string &GetParameters() const;
+    void SetInstanceId(std::string instanceId);
+    const std::string &GetInstanceId() const;
 
 private:
     std::string data_;
     std::string parameters_;
+    std::string instanceId_;
 };
 } // namespace OHOS::DataMining
 

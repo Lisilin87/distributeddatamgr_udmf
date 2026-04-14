@@ -8,8 +8,21 @@
         "elements": []
       },
       "output": {
-        "typeName": "string",
-        "elements": []
+        "typeName": "DeviceInfo",
+        "elements": [
+          {
+            "key": "device_id",
+            "type": "STRING"
+          },
+          {
+            "key": "battery",
+            "type": "INT32"
+          },
+          {
+            "key": "timestamp",
+            "type": "INT64"
+          }
+        ]
       }
     }
   ],

@@ -36,7 +36,10 @@ void PluginRegistry::RegisterModule(std::shared_ptr<PluginModule> module)
         return;
     }
     std::lock_guard<std::mutex> lock(mutex_);
-    modules_[NormalizeKey(module->moduleName)] = module;
+    const std::string exactKey = NormalizeKey(module->moduleName);
+    const std::string baseKey = NormalizeKey(ExtractBaseName(module->moduleName));
+    modules_[exactKey] = module;
+    modules_[baseKey] = module;
 }
 
 void PluginRegistry::UnregisterModule(const std::string &moduleName)
@@ -46,6 +49,7 @@ void PluginRegistry::UnregisterModule(const std::string &moduleName)
     }
     std::lock_guard<std::mutex> lock(mutex_);
     modules_.erase(NormalizeKey(moduleName));
+    modules_.erase(NormalizeKey(ExtractBaseName(moduleName)));
 }
 
 std::shared_ptr<PluginModule> PluginRegistry::GetModule(const std::string &identifier) const

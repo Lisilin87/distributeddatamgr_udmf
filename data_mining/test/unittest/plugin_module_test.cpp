@@ -68,8 +68,8 @@ public:
         return "dummy_operator";
     }
 
-    int32_t Process(std::shared_ptr<DataMining::Context>,
-        const std::vector<DataMining::OperatorInput> &, std::shared_ptr<DataMining::AsyncNotifier>) override
+    int32_t Process(std::shared_ptr<DataMining::Context>, std::shared_ptr<DataMining::RecordBatch>,
+        std::shared_ptr<DataMining::AsyncNotifier>) override
     {
         return 0;
     }
@@ -82,7 +82,7 @@ public:
         return "dummy_sink";
     }
 
-    int32_t Save(std::shared_ptr<DataMining::Context>, std::shared_ptr<DataMining::DataValue>) override
+    int32_t Save(std::shared_ptr<DataMining::Context>, std::shared_ptr<DataMining::RecordBatch>) override
     {
         return 0;
     }

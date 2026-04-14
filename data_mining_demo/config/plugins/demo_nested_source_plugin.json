@@ -1,0 +1,54 @@
+{
+  "ops": [
+    {
+      "name": "demo_nested_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "UserProfile",
+        "elements": [
+          {
+            "key": "user_id",
+            "type": "STRING"
+          },
+          {
+            "key": "profile",
+            "type": "RECORD",
+            "children": [
+              { "key": "name", "type": "STRING" },
+              { "key": "age", "type": "INT32" }
+            ]
+          },
+          {
+            "key": "address",
+            "type": "RECORD",
+            "children": [
+              { "key": "city", "type": "STRING" },
+              { "key": "zip", "type": "STRING" }
+            ]
+          },
+          {
+            "key": "tags",
+            "type": "LIST",
+            "children": [
+              { "key": "item", "type": "STRING" }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_nested_source_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

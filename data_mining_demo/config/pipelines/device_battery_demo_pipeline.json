@@ -1,0 +1,46 @@
+{
+  "name": "device_battery_demo_pipeline",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "device_timer_source_node",
+      "opName": "demo_timer_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "device_normalize_node"
+          }
+        ]
+      },
+      "output": [
+        "device_info"
+      ]
+    },
+    {
+      "name": "device_normalize_node",
+      "opName": "demo_normalize_operator",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "device_log_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "normalized_result"
+      ]
+    },
+    {
+      "name": "device_log_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    }
+  ]
+}

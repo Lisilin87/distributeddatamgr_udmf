@@ -31,7 +31,7 @@ public:
         return "demo_fail_sink";
     }
 
-    int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<DataValue> data) override
+    int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<RecordBatch> data) override
     {
         (void)context;
         (void)data;

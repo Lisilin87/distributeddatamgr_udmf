@@ -36,9 +36,12 @@ ohos_shared_library("operator_define") {
 
   sources = [
     "src/context.cpp",
-    "src/data.cpp",
+    "src/field_type.cpp",
     "src/plugin_module.cpp",
     "src/plugin_registry.cpp",
+    "src/record.cpp",
+    "src/record_batch.cpp",
+    "src/schema.cpp",
   ]
 
   branch_protector_ret = "pac_ret"

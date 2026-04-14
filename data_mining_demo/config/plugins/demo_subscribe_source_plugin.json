@@ -8,8 +8,17 @@
         "elements": []
       },
       "output": {
-        "typeName": "string",
-        "elements": []
+        "typeName": "SubscribeEvent",
+        "elements": [
+          {
+            "key": "event_name",
+            "type": "STRING"
+          },
+          {
+            "key": "event_time",
+            "type": "INT64"
+          }
+        ]
       }
     }
   ],

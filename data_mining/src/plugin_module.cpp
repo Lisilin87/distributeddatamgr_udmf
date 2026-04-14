@@ -15,25 +15,29 @@
 
 #include "plugin_module.h"
 
+#include "identifier_utils.h"
+
 namespace OHOS::DataMining {
 void PluginModule::AddSource(const std::string &name, SourceFactory factory)
 {
-    sourceFactories[name] = std::move(factory);
+    // Store factory keys in normalized form so JSON opName matching is
+    // case-insensitive across registration and lookup.
+    sourceFactories[NormalizeIdentifier(name)] = std::move(factory);
 }
 
 void PluginModule::AddOperator(const std::string &name, OperatorFactory factory)
 {
-    operatorFactories[name] = std::move(factory);
+    operatorFactories[NormalizeIdentifier(name)] = std::move(factory);
 }
 
 void PluginModule::AddSink(const std::string &name, SinkFactory factory)
 {
-    sinkFactories[name] = std::move(factory);
+    sinkFactories[NormalizeIdentifier(name)] = std::move(factory);
 }
 
 std::shared_ptr<Source> PluginModule::CreateSource(const std::string &name) const
 {
-    auto it = sourceFactories.find(name);
+    auto it = sourceFactories.find(NormalizeIdentifier(name));
     if (it == sourceFactories.end() || !it->second) {
         return nullptr;
     }
@@ -42,7 +46,7 @@ std::shared_ptr<Source> PluginModule::CreateSource(const std::string &name) cons
 
 std::shared_ptr<Operator> PluginModule::CreateOperator(const std::string &name) const
 {
-    auto it = operatorFactories.find(name);
+    auto it = operatorFactories.find(NormalizeIdentifier(name));
     if (it == operatorFactories.end() || !it->second) {
         return nullptr;
     }
@@ -51,7 +55,7 @@ std::shared_ptr<Operator> PluginModule::CreateOperator(const std::string &name) 
 
 std::shared_ptr<Sink> PluginModule::CreateSink(const std::string &name) const
 {
-    auto it = sinkFactories.find(name);
+    auto it = sinkFactories.find(NormalizeIdentifier(name));
     if (it == sinkFactories.end() || !it->second) {
         return nullptr;
     }

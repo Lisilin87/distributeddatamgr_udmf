@@ -39,4 +39,14 @@ const std::string &Context::GetParameters() const
 {
     return parameters_;
 }
+
+void Context::SetInstanceId(std::string instanceId)
+{
+    instanceId_ = std::move(instanceId);
+}
+
+const std::string &Context::GetInstanceId() const
+{
+    return instanceId_;
+}
 } // namespace OHOS::DataMining

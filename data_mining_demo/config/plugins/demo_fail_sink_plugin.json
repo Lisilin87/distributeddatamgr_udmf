@@ -4,7 +4,7 @@
       "name": "demo_fail_sink",
       "type": "sink",
       "input": {
-        "typeName": "string",
+        "typeName": "record",
         "elements": []
       },
       "output": {

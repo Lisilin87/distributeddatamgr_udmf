@@ -4,12 +4,41 @@
       "name": "demo_normalize_operator",
       "type": "operator",
       "input": {
-        "typeName": "string",
-        "elements": []
+        "typeName": "DeviceInfo",
+        "elements": [
+          {
+            "key": "device_id",
+            "type": "STRING",
+            "required": true
+          },
+          {
+            "key": "battery",
+            "type": "INT32",
+            "required": true
+          },
+          {
+            "key": "timestamp",
+            "type": "INT64",
+            "required": false
+          }
+        ]
       },
       "output": {
-        "typeName": "string",
-        "elements": []
+        "typeName": "NormResult",
+        "elements": [
+          {
+            "key": "device_id",
+            "type": "STRING"
+          },
+          {
+            "key": "battery_ratio",
+            "type": "DOUBLE"
+          },
+          {
+            "key": "timestamp",
+            "type": "INT64"
+          }
+        ]
       }
     }
   ],

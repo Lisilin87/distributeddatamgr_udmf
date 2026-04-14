@@ -1,0 +1,46 @@
+{
+  "name": "nested_data_demo_pipeline",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "demo_nested_source_node",
+      "opName": "demo_nested_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_flatten_node"
+          }
+        ]
+      },
+      "output": [
+        "nested_user"
+      ]
+    },
+    {
+      "name": "demo_flatten_node",
+      "opName": "demo_flatten_operator",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_nested_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "flat_user"
+      ]
+    },
+    {
+      "name": "demo_nested_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    }
+  ]
+}
