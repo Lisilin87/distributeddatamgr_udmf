@@ -1,8 +1,5 @@
 {
   "name": "minimal_data_mining_pipeline",
-  "scene": [
-    "data_mining_demo"
-  ],
   "nodes": [
     {
       "name": "demo_subscribe_source_node",

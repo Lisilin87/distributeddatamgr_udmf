@@ -1,0 +1,10 @@
+{
+  "sceneName": "data_mining_demo",
+  "authorizedCallers": [
+    {
+      "callerType": "HAP",
+      "appIdentifier": "com.example.data_mining_demo_xxxxxxxxxxxx"
+    }
+  ],
+  "pipelines": ["minimal_data_mining_pipeline"]
+}

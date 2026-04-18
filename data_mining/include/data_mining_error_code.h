@@ -31,6 +31,11 @@ enum Status : int32_t {
     E_OK = ERR_OK,
     E_ERROR = ETL_ERR_OFFSET,
     E_NOT_FOUND,
+    E_INVALID_PARAMETERS,
+    E_IPC,
+    E_NO_PERMISSION,
+    E_SCENE_DISABLED,
+    E_INVALID_STATE,
     // Boundary value
     E_BUTT = ETL_OFFSET_END
 };
