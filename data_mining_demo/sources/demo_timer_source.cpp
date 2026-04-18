@@ -13,6 +13,16 @@
  * limitations under the License.
  */
 
+/*
+ * 这是一个最基础的 Source 示例。
+ * 它负责定时产出一条设备电量数据，并把这条数据包装成 RecordBatch 发给下游。
+ *
+ * 这段代码主要想让内部同学记住三件事：
+ * 1. Source 先定义输出 Schema，明确自己会产出哪些字段。
+ * 2. 每一条数据都写进 Record，再由 RecordBatch 作为统一载体对外传递。
+ * 3. 下游看到的不是某个自定义 C++ 对象，而是一批“带 Schema 的行数据”。
+ */
+
 #define LOG_TAG "DmDemoTimerSrc"
 
 #include "hilog/log.h"
@@ -24,7 +34,16 @@ constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoTimerSrc" };
 
+std::shared_ptr<Schema> GetOutputSchema()
+{
+    static auto schema = Schema::Create({
+        {"device_id", FieldType::STRING},
+        {"battery",   FieldType::INT32},
+        {"timestamp", FieldType::INT64},
+    });
+    return schema;
 }
+} // namespace
 
 class DemoTimerSource final : public Source {
 public:
@@ -44,7 +63,17 @@ public:
             return E_ERROR;
         }
         OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo timer source fired");
-        notifier->Notify(context, "demo.timer.tick", std::make_shared<DataValue>());
+
+        /* 先拿到输出 Schema，再按照字段名写入一条演示数据。 */
+        auto schema = GetOutputSchema();
+        auto record = Record::Create(schema);
+        record->SetString("device_id", "phone_001");
+        record->SetInt32("battery", 85);
+        record->SetInt64("timestamp", static_cast<int64_t>(1234567890));
+
+        /* 框架内部统一传递 RecordBatch，即使这里只有一条数据也一样。 */
+        auto batch = RecordBatch::FromRecord(record);
+        notifier->Notify(context, "demo.timer.tick", batch);
         return E_OK;
     }
 

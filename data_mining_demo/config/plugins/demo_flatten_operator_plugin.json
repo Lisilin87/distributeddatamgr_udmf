@@ -1,0 +1,65 @@
+{
+  "ops": [
+    {
+      "name": "demo_flatten_operator",
+      "type": "operator",
+      "input": {
+        "typeName": "UserProfile",
+        "elements": [
+          {
+            "key": "user_id",
+            "type": "STRING",
+            "required": true
+          },
+          {
+            "key": "profile",
+            "type": "RECORD",
+            "required": false,
+            "children": [
+              { "key": "name", "type": "STRING" },
+              { "key": "age", "type": "INT32" }
+            ]
+          },
+          {
+            "key": "address",
+            "type": "RECORD",
+            "required": false,
+            "children": [
+              { "key": "city", "type": "STRING" },
+              { "key": "zip", "type": "STRING" }
+            ]
+          },
+          {
+            "key": "tags",
+            "type": "LIST",
+            "required": false,
+            "children": [
+              { "key": "item", "type": "STRING" }
+            ]
+          }
+        ]
+      },
+      "output": {
+        "typeName": "FlatUserInfo",
+        "elements": [
+          { "key": "user_id", "type": "STRING" },
+          { "key": "user_name", "type": "STRING" },
+          { "key": "age", "type": "INT32" },
+          { "key": "city", "type": "STRING" },
+          { "key": "tag_count", "type": "INT32" },
+          { "key": "first_tag", "type": "STRING" }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_flatten_operator_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

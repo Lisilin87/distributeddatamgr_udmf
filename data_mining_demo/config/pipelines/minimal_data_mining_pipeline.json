@@ -6,9 +6,14 @@
       "opName": "demo_subscribe_source",
       "mode": "subscribe",
       "topic": "demo.subscribe.changed",
-      "children": [
-        "demo_subscribe_normalize_node"
-      ],
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_subscribe_normalize_node"
+          }
+        ]
+      },
       "output": [
         "subscribe_message"
       ]
@@ -16,9 +21,14 @@
     {
       "name": "demo_subscribe_normalize_node",
       "opName": "demo_normalize_operator",
-      "children": [
-        "demo_subscribe_sink_node"
-      ],
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_subscribe_sink_node"
+          }
+        ]
+      },
       "output": [
         "subscribe_normalized"
       ]
@@ -26,7 +36,6 @@
     {
       "name": "demo_subscribe_sink_node",
       "opName": "demo_log_sink",
-      "children": [],
       "output": []
     },
     {
@@ -35,9 +44,14 @@
       "mode": "trigger",
       "triggerType": "timer",
       "cron": "*/1 * * * *",
-      "children": [
-        "demo_timer_normalize_node"
-      ],
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_timer_normalize_node"
+          }
+        ]
+      },
       "output": [
         "timer_message"
       ]
@@ -45,9 +59,14 @@
     {
       "name": "demo_timer_normalize_node",
       "opName": "demo_normalize_operator",
-      "children": [
-        "demo_timer_sink_node"
-      ],
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "demo_timer_sink_node"
+          }
+        ]
+      },
       "output": [
         "timer_normalized"
       ]
@@ -55,7 +74,6 @@
     {
       "name": "demo_timer_sink_node",
       "opName": "demo_log_sink",
-      "children": [],
       "output": []
     }
   ]

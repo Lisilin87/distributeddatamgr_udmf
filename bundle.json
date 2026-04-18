@@ -66,9 +66,14 @@
             "header_files": [
               "async_notifier.h",
               "context.h",
-              "data.h",
+              "data_mining_error_code.h",
+              "field_type.h",
               "operator.h",
+              "plugin_registry.h",
               "sink.h",
+              "record.h",
+              "record_batch.h",
+              "schema.h",
               "source.h",
               "plugin_export.h",
               "plugin_module.h"

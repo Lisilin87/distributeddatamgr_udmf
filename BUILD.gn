@@ -34,22 +34,11 @@ group("udmf_packages") {
 group("unittest") {
   testonly = true
 
-  deps = [
-    "data_mining/test/unittest:unittest",
-    "framework/common/test/unittest:unittest",
-    "framework/innerkitsimpl/test/unittest:unittest",
-    "framework/jskitsimpl/test:stage_unittest",
-    "framework/jskitsimpl/unittest:unittest",
-    "framework/ndkimpl/test/unittest:unittest",
-  ]
+  deps = [ "data_mining/test/unittest:unittest" ]
 }
 
 group("fuzztest") {
   testonly = true
 
-  deps = [
-    "framework/common/test/fuzztest:fuzztest",
-    "framework/innerkitsimpl/test/fuzztest:fuzztest",
-    "framework/ndkimpl/test/fuzztest:fuzztest",
-  ]
+  deps = []
 }

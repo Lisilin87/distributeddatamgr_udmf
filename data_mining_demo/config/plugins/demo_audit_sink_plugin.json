@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "name": "demo_audit_sink",
+      "type": "sink",
+      "input": {
+        "typeName": "record",
+        "elements": []
+      },
+      "output": {
+        "typeName": "void",
+        "elements": []
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_audit_sink_plugin.so"
+  }
+}

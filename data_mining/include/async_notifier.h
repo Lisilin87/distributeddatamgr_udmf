@@ -20,15 +20,31 @@
 #include <string>
 
 #include "context.h"
-#include "data.h"
+#include "data_mining_error_code.h"
+#include "record_batch.h"
 
 namespace OHOS::DataMining {
+
+/*
+ * AsyncNotifier is the unified callback used by Source and Operator to submit
+ * output back to the framework.
+ *
+ * Parameters:
+ * 1. context: context for the current execution chain and forwarded downstream.
+ * 2. topic: output topic; some Source implementations use it to distinguish
+ *    different upstream channels.
+ * 3. data: output payload carried as RecordBatch.
+ *
+ * Return value:
+ * E_OK means the current notifier accepted the output. Whether downstream work
+ * has fully completed depends on the notifier implementation.
+ */
 class AsyncNotifier {
 public:
     virtual ~AsyncNotifier() = default;
 
-    virtual void Notify(std::shared_ptr<Context> context, const std::string &topic,
-        std::shared_ptr<DataValue> data) = 0;
+    virtual Status Notify(std::shared_ptr<Context> context, const std::string &topic,
+        std::shared_ptr<RecordBatch> data) = 0;
 };
 } // namespace OHOS::DataMining
 

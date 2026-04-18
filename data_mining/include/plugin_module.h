@@ -16,7 +16,10 @@
 #ifndef OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_PLUGIN_PLUGIN_MODULE_H
 #define OHOS_DISTRIBUTEDDATAMGR_DATA_MINING_PLUGIN_PLUGIN_MODULE_H
 
+#include <cstdint>
 #include <functional>
+#include <memory>
+#include <string>
 #include <unordered_map>
 
 #include "operator.h"

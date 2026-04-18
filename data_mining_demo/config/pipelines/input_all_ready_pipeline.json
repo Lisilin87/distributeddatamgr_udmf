@@ -1,0 +1,68 @@
+{
+  "name": "input_all_ready",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "source_profile_node",
+      "opName": "demo_timer_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "profile_join_node"
+          }
+        ]
+      },
+      "output": [
+        "profile_payload"
+      ]
+    },
+    {
+      "name": "source_snapshot_node",
+      "opName": "demo_timer_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "profile_join_node"
+          }
+        ]
+      },
+      "output": [
+        "snapshot_payload"
+      ]
+    },
+    {
+      "name": "profile_join_node",
+      "opName": "demo_normalize_operator",
+      "input": {
+        "strategy": "ALL_READY",
+        "waitTimeoutMs": 5000
+      },
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "log_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "joined_profile"
+      ]
+    },
+    {
+      "name": "log_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    }
+  ]
+}

@@ -22,7 +22,7 @@ namespace OHOS::DataMining::Demo {
 namespace {
 constexpr int32_t E_OK = 0;
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoSink" };
-}
+} // namespace
 
 class DemoLogSink final : public Sink {
 public:
@@ -31,11 +31,30 @@ public:
         return "demo_log_sink";
     }
 
-    int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<DataValue> data) override
+    int32_t Save(std::shared_ptr<Context> context, std::shared_ptr<RecordBatch> data) override
     {
         (void)context;
-        (void)data;
-        OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo sink saved");
+        if (data == nullptr || data->IsEmpty()) {
+            OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo sink: no data");
+            return E_OK;
+        }
+
+        OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo sink received %{public}d rows", data->Count());
+
+        for (int32_t i = 0; i < data->Count(); i++) {
+            auto row = data->Get(i);
+            if (row == nullptr) {
+                continue;
+            }
+
+            /*
+             * 这里故意不写死字段名，而是直接调用 ToString()。
+             * 这样这个 Sink 就能同时打印 DeviceInfo、NormResult、SubscribeEvent 等不同 Schema，
+             * 非常适合做教学演示和调试观察。
+             */
+            OHOS::HiviewDFX::HiLog::Info(LABEL,
+                "  row[%{public}d]: %{public}s", i, row->ToString().c_str());
+        }
         return E_OK;
     }
 };

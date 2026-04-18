@@ -14,19 +14,34 @@
 import("//build/ohos.gni")
 
 plugin_config_files = [
+  "demo_audit_sink_plugin.json",
+  "demo_fail_sink_plugin.json",
+  "demo_flatten_operator_plugin.json",
   "demo_log_sink_plugin.json",
+  "demo_nested_source_plugin.json",
   "demo_normalize_operator_plugin.json",
   "demo_subscribe_source_plugin.json",
   "demo_timer_source_plugin.json",
 ]
 
-pipeline_config_files = [ "minimal_data_mining_pipeline.json" ]
+pipeline_config_files = [
+  "input_all_ready_pipeline.json",
+  "minimal_data_mining_pipeline.json",
+  "nested_data_demo_pipeline.json",
+  "output_broadcast_pipeline.json",
+  "output_hit_rate_pipeline.json",
+  "output_priority_pipeline.json",
+]
 
 data_mining_target = "//foundation/distributeddatamgr/udmf/data_mining:operator_define"
 
 group("build_module") {
   deps = [
+    ":demo_audit_sink_plugin",
+    ":demo_fail_sink_plugin",
+    ":demo_flatten_operator_plugin",
     ":demo_log_sink_plugin",
+    ":demo_nested_source_plugin",
     ":demo_normalize_operator_plugin",
     ":demo_subscribe_source_plugin",
     ":demo_timer_source_plugin",
@@ -43,6 +58,74 @@ group("demo_configs") {
     target_name = "pipeline_config_" + string_replace(config_file, ".json", "")
     deps += [ ":" + target_name ]
   }
+}
+
+ohos_shared_library("demo_audit_sink_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  sources = [ "sinks/demo_audit_sink.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
+}
+
+ohos_shared_library("demo_fail_sink_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  sources = [ "sinks/demo_fail_sink.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
 }
 
 ohos_shared_library("demo_log_sink_plugin") {
@@ -158,6 +241,74 @@ ohos_shared_library("demo_timer_source_plugin") {
   }
 
   sources = [ "sources/demo_timer_source.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
+}
+
+ohos_shared_library("demo_nested_source_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  sources = [ "sources/demo_nested_source.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
+}
+
+ohos_shared_library("demo_flatten_operator_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  sources = [ "operators/demo_flatten_operator.cpp" ]
 
   deps = [ data_mining_target ]
 

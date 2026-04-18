@@ -1,0 +1,19 @@
+{
+  "ops": [
+    {
+      "name": "demo_fail_sink",
+      "type": "sink",
+      "input": {
+        "typeName": "record",
+        "elements": []
+      },
+      "output": {
+        "typeName": "void",
+        "elements": []
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_fail_sink_plugin.so"
+  }
+}

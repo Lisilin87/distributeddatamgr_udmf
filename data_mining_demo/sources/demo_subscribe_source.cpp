@@ -13,6 +13,17 @@
  * limitations under the License.
  */
 
+/*
+ * 这是一个订阅型 Source 示例。
+ *
+ * 它和 timer source 的区别只在“触发方式”：
+ * 1. timer source 由定时器触发。
+ * 2. subscribe source 由订阅事件触发。
+ *
+ * 但对框架内部来说，两者最终都会产出同一种统一数据载体：
+ * 也就是带 Schema 的 RecordBatch。
+ */
+
 #define LOG_TAG "DmDemoSubSrc"
 
 #include "hilog/log.h"
@@ -24,7 +35,15 @@ constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, 0xD001611, "DmDemoSubSrc" };
 
+std::shared_ptr<Schema> GetOutputSchema()
+{
+    static auto schema = Schema::Create({
+        {"event_name", FieldType::STRING},
+        {"event_time", FieldType::INT64},
+    });
+    return schema;
 }
+} // namespace
 
 class DemoSubscribeSource final : public Source {
 public:
@@ -52,7 +71,19 @@ public:
             return E_ERROR;
         }
         OHOS::HiviewDFX::HiLog::Info(LABEL, "data_mining_demo subscribe source fired");
-        notifier->Notify(context, topic, std::make_shared<DataValue>());
+
+        /*
+         * 这里构造一条订阅事件数据，然后交给 notifier。
+         * 下游不需要知道这条数据来自订阅还是定时器，
+         * 只需要按照 Schema 和字段名处理即可。
+         */
+        auto schema = GetOutputSchema();
+        auto record = Record::Create(schema);
+        record->SetString("event_name", "screen_on");
+        record->SetInt64("event_time", static_cast<int64_t>(1234567890));
+
+        auto batch = RecordBatch::FromRecord(record);
+        notifier->Notify(context, topic, batch);
         return E_OK;
     }
 
