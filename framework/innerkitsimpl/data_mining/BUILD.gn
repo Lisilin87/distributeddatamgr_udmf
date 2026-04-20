@@ -42,10 +42,6 @@ ohos_static_library("etl_service_manager_client") {
     debug = false
   }
 
-  sources = [
-    "etl_service.cpp",
-  ]
-
   public_configs = [ ":etl_service_manager_client_public_config" ]
 
   external_deps = [
