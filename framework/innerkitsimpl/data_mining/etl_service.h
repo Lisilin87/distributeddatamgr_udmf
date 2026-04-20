@@ -18,14 +18,16 @@
 
 #include <string>
 
+#include "iremote_broker.h"
+
 namespace OHOS {
 namespace DataMining {
 
-class IEtlService {
+class IEtlService : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DataMining.IEtlService");
     IEtlService() = default;
-    virtual ~IEtlService() = default;
+    ~IEtlService() override = default;
 
     // 触发 pipeline 运行
     // @param triggerRequest JSON 格式的触发请求，包含 scene, pipelineName, sourceName, context

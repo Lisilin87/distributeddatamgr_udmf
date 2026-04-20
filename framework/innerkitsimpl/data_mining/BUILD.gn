@@ -14,6 +14,12 @@
 import("//build/ohos.gni")
 import("//foundation/distributeddatamgr/udmf/udmf.gni")
 
+config("etl_service_manager_client_public_config") {
+  include_dirs = [
+    "${udmf_framework_path}/innerkitsimpl/data_mining",
+  ]
+}
+
 config("etl_client_config") {
   include_dirs = [
     "${udmf_framework_path}/innerkitsimpl/data_mining",
@@ -22,6 +28,36 @@ config("etl_client_config") {
   ]
 }
 
+# Minimal interface surface shared by client proxy and server stub:
+#   - IEtlService (pure virtual interface, with vtable anchored here)
+#   - EtlIpcCode (IPC opcode enum)
+# Server-side stub (DDMS DataMiningServiceImpl) inherits IEtlService via this lib.
+ohos_static_library("etl_service_manager_client") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  sources = [
+    "etl_service.cpp",
+  ]
+
+  public_configs = [ ":etl_service_manager_client_public_config" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "ipc:ipc_core",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+}
+
+# Client SDK: facade + IPC proxy. Depends on :etl_service_manager_client for IEtlService vtable.
 ohos_shared_library("etl_client") {
   branch_protector_ret = "pac_ret"
   sanitize = {
@@ -38,6 +74,8 @@ ohos_shared_library("etl_client") {
   ]
 
   configs = [ ":etl_client_config" ]
+
+  deps = [ ":etl_service_manager_client" ]
 
   external_deps = [
     "hilog:libhilog",
