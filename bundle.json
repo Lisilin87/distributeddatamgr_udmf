@@ -58,17 +58,17 @@
         "//foundation/distributeddatamgr/udmf/data_mining:operator_define",
         "//foundation/distributeddatamgr/udmf/data_mining_demo:build_module",
         "//foundation/distributeddatamgr/udmf/data_mining_demo:demo_configs",
-        "//foundation/distributeddatamgr/udmf/framework/innerkitsimpl/data_mining:etl_service_manager_client"
+        "//foundation/distributeddatamgr/udmf/data_mining:etl_service_manager_client"
       ],
       "inner_kits": [
         {
-          "name": "//foundation/distributeddatamgr/udmf/framework/innerkitsimpl/data_mining:etl_service_manager_client",
+          "name": "//foundation/distributeddatamgr/udmf/data_mining:etl_service_manager_client",
           "header": {
             "header_files": [
               "etl_service.h",
               "etl_ipc_interface_code.h"
             ],
-            "header_base": "//foundation/distributeddatamgr/udmf/framework/innerkitsimpl/data_mining"
+            "header_base": "//foundation/distributeddatamgr/udmf/data_mining/include"
           }
         },
         {
