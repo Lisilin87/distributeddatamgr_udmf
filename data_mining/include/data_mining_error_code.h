@@ -54,18 +54,17 @@ enum Status : int32_t {
 
     // int32_t值: 28180485，表示目标 pipeline、node 或插件未找到。
     E_NOT_FOUND,
-    E_INVALID_PARAMETERS,
-    E_IPC,
-    E_NO_PERMISSION,
-    E_SCENE_DISABLED,
-    E_INVALID_STATE,
-    // Boundary value
 
     // int32_t值: 28180486，表示库加载、实例创建或初始化等资源相关操作失败。
     E_RESOURCE_ERROR,
 
     // int32_t值: 28180487，表示等待超时（如算子未在规定时间内回调）。
     E_TIMEOUT,
+
+    E_INVALID_PARAMETERS,
+    E_IPC,
+    E_NO_PERMISSION,
+    E_SCENE_DISABLED,
 
     // int32_t值: 28246015，表示当前模块状态码可用范围的上界哨兵。
     E_BUTT = ETL_OFFSET_END

@@ -18,6 +18,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include "data_mining_error_code.h"
+#include "ikvstore_data_service.h"
 #include "ipc_skeleton.h"
 #include "iservice_registry.h"
 #include "system_ability_definition.h"

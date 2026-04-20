@@ -16,9 +16,9 @@
 #define LOG_TAG "EtlServiceProxy"
 #include "etl_service_proxy.h"
 
+#include "data_mining_error_code.h"
 #include "ipc_skeleton.h"
 #include "message_option.h"
-#include "messageParcel.h"
 
 namespace OHOS {
 namespace DataMining {
