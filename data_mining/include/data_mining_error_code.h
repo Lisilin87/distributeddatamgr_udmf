@@ -61,7 +61,6 @@ enum Status : int32_t {
     // int32_t值: 28180487，表示等待超时（如算子未在规定时间内回调）。
     E_TIMEOUT,
 
-    E_INVALID_PARAMETERS,
     E_IPC,
     E_NO_PERMISSION,
     E_SCENE_DISABLED,

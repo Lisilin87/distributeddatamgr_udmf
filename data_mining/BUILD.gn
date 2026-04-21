@@ -144,16 +144,12 @@ ohos_shared_library("etl_client") {
     "json:nlohmann_json_static"
   ]
 
-  defines = [ "API_EXPORT=__attribute__((visibility (\"default\")))" ]
 
   innerapi_tags = [ "platformsdk" ]
   subsystem_name = "distributeddatamgr"
   part_name = "udmf"
 
-  cflags_cc = [
-    "-fvisibility=hidden",
-    "-O2",
-  ]
+  cflags_cc = []
 
   use_exceptions = true
 }

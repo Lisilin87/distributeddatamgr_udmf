@@ -72,6 +72,16 @@
           }
         },
         {
+          "name": "//foundation/distributeddatamgr/udmf/data_mining:etl_client",
+          "header": {
+            "header_files": [
+              "etl_client.h",
+              "data_mining_error_code.h"
+            ],
+            "header_base": "//foundation/distributeddatamgr/udmf/data_mining/include"
+          }
+        },
+        {
           "name": "//foundation/distributeddatamgr/udmf/data_mining:operator_define",
           "header": {
             "header_files": [

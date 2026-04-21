@@ -88,7 +88,7 @@ Status ETLClient::SetSceneEnabled(const std::string &scene, bool enabled)
 {
     if (scene.empty()) {
         LOG_ERROR(ETL_CLIENT, "scene is empty");
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
 
     sptr<IRemoteObject> remote = GetDataMiningService();
@@ -113,7 +113,7 @@ Status ETLClient::TriggerPipeline(const std::string &scene,
 {
     if (scene.empty()) {
         LOG_ERROR(ETL_CLIENT, "scene is empty");
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
 
     // Get the data mining service remote object

@@ -35,7 +35,7 @@ int32_t EtlServiceProxy::TriggerPipeline(const std::string &triggerRequest)
 
     // Write the trigger request as string
     if (!data.WriteString(triggerRequest)) {
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
 
     int32_t result = SendRequest(EtlIpcCode::TRIGGER_PIPELINE, data, reply, option);
@@ -49,7 +49,7 @@ int32_t EtlServiceProxy::TriggerPipeline(const std::string &triggerRequest)
 int32_t EtlServiceProxy::SetSceneEnabled(const std::string &scene, bool enabled)
 {
     if (scene.empty()) {
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
 
     MessageParcel data;
@@ -57,10 +57,10 @@ int32_t EtlServiceProxy::SetSceneEnabled(const std::string &scene, bool enabled)
     MessageOption option(MessageOption::TF_SYNC);
 
     if (!data.WriteString(scene)) {
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
     if (!data.WriteBool(enabled)) {
-        return E_INVALID_PARAMETERS;
+        return E_INVALID_ARGUMENT;
     }
 
     int32_t result = SendRequest(EtlIpcCode::SET_SCENE_ENABLED, data, reply, option);
