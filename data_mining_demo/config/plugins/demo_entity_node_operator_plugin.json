@@ -1,0 +1,116 @@
+{
+  "ops": [
+    {
+      "name": "demo_entity_node_operator",
+      "type": "operator",
+      "input": {
+        "typeName": "SmsNotificationUnion",
+        "elements": [
+          {
+            "key": "entityName",
+            "type": "STRING",
+            "required": false
+          },
+          {
+            "key": "content",
+            "type": "STRING",
+            "required": false
+          },
+          {
+            "key": "createDate",
+            "type": "INT64",
+            "required": false
+          },
+          {
+            "key": "direction",
+            "type": "INT32",
+            "required": false
+          },
+          {
+            "key": "bundleName",
+            "type": "STRING",
+            "required": false
+          },
+          {
+            "key": "key",
+            "type": "STRING",
+            "required": false
+          },
+          {
+            "key": "startTimestamp",
+            "type": "INT64",
+            "required": false
+          },
+          {
+            "key": "startLatitude",
+            "type": "DOUBLE",
+            "required": false
+          },
+          {
+            "key": "startLongitude",
+            "type": "DOUBLE",
+            "required": false
+          },
+          {
+            "key": "endTimestamp",
+            "type": "INT64",
+            "required": false
+          },
+          {
+            "key": "endLatitude",
+            "type": "DOUBLE",
+            "required": false
+          },
+          {
+            "key": "endLongitude",
+            "type": "DOUBLE",
+            "required": false
+          }
+        ]
+      },
+      "output": {
+        "typeName": "EntityNode",
+        "elements": [
+          {
+            "key": "user_id",
+            "type": "STRING"
+          },
+          {
+            "key": "source",
+            "type": "STRING"
+          },
+          {
+            "key": "source_record_id",
+            "type": "STRING"
+          },
+          {
+            "key": "entity_category",
+            "type": "STRING"
+          },
+          {
+            "key": "entity",
+            "type": "STRING"
+          },
+          {
+            "key": "event_time",
+            "type": "INT64"
+          },
+          {
+            "key": "evidence",
+            "type": "STRING"
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_entity_node_operator_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

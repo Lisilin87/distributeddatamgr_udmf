@@ -1,0 +1,43 @@
+{
+  "ops": [
+    {
+      "name": "liveview_subscribe_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "LiveViewEvent",
+        "elements": [
+          {
+            "key": "bundleName",
+            "type": "STRING"
+          },
+          {
+            "key": "notificationId",
+            "type": "INT32"
+          },
+          {
+            "key": "isLiveView",
+            "type": "BOOL"
+          },
+          {
+            "key": "content",
+            "type": "STRING"
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libliveview_subscribe_source_plugin.z.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "ops": [
+    {
+      "name": "calendar_trigger_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "Calendar",
+        "elements": [
+          {
+            "key": "entityName",
+            "type": "STRING"
+          },
+          {
+            "key": "entityId",
+            "type": "STRING"
+          },
+          {
+            "key": "senderName",
+            "type": "STRING"
+          },
+          {
+            "key": "ownerAppName",
+            "type": "STRING"
+          },
+          {
+            "key": "title",
+            "type": "STRING"
+          },
+          {
+            "key": "eventLocation",
+            "type": "STRING"
+          },
+          {
+            "key": "description",
+            "type": "STRING"
+          },
+          {
+            "key": "dtStart",
+            "type": "INT64"
+          },
+          {
+            "key": "dtEnd",
+            "type": "INT64"
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libcalendar_trigger_source_plugin.z.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

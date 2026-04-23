@@ -1,0 +1,68 @@
+{
+  "name": "sms_notification_entity",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "sms_source_node",
+      "opName": "sms_trigger_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "entity_node_operator"
+          }
+        ]
+      },
+      "output": [
+        "sms_payload"
+      ]
+    },
+    {
+      "name": "notification_source_node",
+      "opName": "liveview_trigger_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "entity_node_operator"
+          }
+        ]
+      },
+      "output": [
+        "notification_payload"
+      ]
+    },
+    {
+      "name": "entity_node_operator",
+      "opName": "demo_entity_node_operator",
+      "input": {
+        "strategy": "ALL_READY",
+        "waitTimeoutMs": 5000
+      },
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "log_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "entity_nodes"
+      ]
+    },
+    {
+      "name": "log_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    }
+  ]
+}
