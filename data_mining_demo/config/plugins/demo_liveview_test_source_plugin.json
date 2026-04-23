@@ -1,0 +1,71 @@
+{
+  "ops": [
+    {
+      "name": "demo_liveview_test_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "live_view_replay",
+        "elements": [
+          {
+            "key": "cursor",
+            "type": "INT64"
+          },
+          {
+            "key": "bundleName",
+            "type": "STRING"
+          },
+          {
+            "key": "notificationId",
+            "type": "INT32"
+          },
+          {
+            "key": "key",
+            "type": "STRING"
+          },
+          {
+            "key": "startTimestamp",
+            "type": "INT64"
+          },
+          {
+            "key": "startLatitude",
+            "type": "DOUBLE"
+          },
+          {
+            "key": "startLongitude",
+            "type": "DOUBLE"
+          },
+          {
+            "key": "endTimestamp",
+            "type": "INT64"
+          },
+          {
+            "key": "endLatitude",
+            "type": "DOUBLE"
+          },
+          {
+            "key": "endLongitude",
+            "type": "DOUBLE"
+          },
+          {
+            "key": "deleteReason",
+            "type": "INT32"
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_liveview_test_source_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}

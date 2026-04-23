@@ -20,8 +20,10 @@ plugin_config_files = [
   "demo_fail_sink_plugin.json",
   "demo_flatten_operator_plugin.json",
   "demo_log_sink_plugin.json",
+  "demo_liveview_test_source_plugin.json",
   "demo_nested_source_plugin.json",
   "demo_normalize_operator_plugin.json",
+  "demo_sms_test_source_plugin.json",
   "demo_subscribe_source_plugin.json",
   "demo_timer_source_plugin.json",
   "liveview_subscribe_source_plugin.json",
@@ -32,7 +34,9 @@ plugin_config_files = [
 
 pipeline_config_files = [
   "input_all_ready_pipeline.json",
+  "liveview_entity_extract_test_pipeline.json",
   "sms_notification_entity_pipeline.json",
+  "sms_entity_extract_test_pipeline.json",
   "minimal_data_mining_pipeline.json",
   "nested_data_demo_pipeline.json",
   "output_broadcast_pipeline.json",
@@ -50,8 +54,10 @@ group("build_module") {
     ":demo_fail_sink_plugin",
     ":demo_flatten_operator_plugin",
     ":demo_log_sink_plugin",
+    ":demo_liveview_test_source_plugin",
     ":demo_nested_source_plugin",
     ":demo_normalize_operator_plugin",
+    ":demo_sms_test_source_plugin",
     ":demo_subscribe_source_plugin",
     ":demo_timer_source_plugin",
     ":liveview_subscribe_source_plugin",
@@ -141,6 +147,78 @@ ohos_shared_library("demo_entity_node_operator_plugin") {
     "hilog:libhilog",
     "ipc:ipc_core",
     "location:locator_standard",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
+}
+
+ohos_shared_library("demo_sms_test_source_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  include_dirs = [ "../framework/common" ]
+
+  sources = [ "sources/demo_sms_test_source.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
+  ]
+
+  subsystem_name = "distributeddatamgr"
+  part_name = "udmf"
+  output_extension = "so"
+}
+
+ohos_shared_library("demo_liveview_test_source_plugin") {
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+    ubsan = true
+    boundary_sanitize = true
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+
+  include_dirs = [ "../framework/common" ]
+
+  sources = [ "sources/demo_liveview_test_source.cpp" ]
+
+  deps = [ data_mining_target ]
+
+  cflags = [
+    "-D_LIBCPP_HAS_COND_CLOCKWAIT",
+    "-Werror",
+    "-Wno-multichar",
+    "-Wno-c99-designator",
+    "-Oz",
+  ]
+
+  cflags_cc = [ "-Oz" ]
+
+  external_deps = [
+    "c_utils:utils",
+    "hilog:libhilog",
   ]
 
   subsystem_name = "distributeddatamgr"

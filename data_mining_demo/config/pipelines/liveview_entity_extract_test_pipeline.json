@@ -1,0 +1,46 @@
+{
+  "name": "liveview_entity_extract_test",
+  "scene": [
+    "data_mining_demo"
+  ],
+  "nodes": [
+    {
+      "name": "liveview_test_source_node",
+      "opName": "demo_liveview_test_source",
+      "mode": "trigger",
+      "triggerType": "timer",
+      "cron": "*/1 * * * *",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "entity_extract_operator_node"
+          }
+        ]
+      },
+      "output": [
+        "liveview_record"
+      ]
+    },
+    {
+      "name": "entity_extract_operator_node",
+      "opName": "demo_entity_node_operator",
+      "outputRelation": {
+        "strategy": "BROADCAST",
+        "children": [
+          {
+            "name": "log_sink_node"
+          }
+        ]
+      },
+      "output": [
+        "entity_nodes"
+      ]
+    },
+    {
+      "name": "log_sink_node",
+      "opName": "demo_log_sink",
+      "output": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "ops": [
+    {
+      "name": "demo_sms_test_source",
+      "type": "source",
+      "input": {
+        "typeName": "none",
+        "elements": []
+      },
+      "output": {
+        "typeName": "Message",
+        "elements": [
+          {
+            "key": "entityName",
+            "type": "STRING"
+          },
+          {
+            "key": "content",
+            "type": "STRING"
+          },
+          {
+            "key": "createDate",
+            "type": "INT64"
+          },
+          {
+            "key": "direction",
+            "type": "INT32"
+          }
+        ]
+      }
+    }
+  ],
+  "libs": {
+    "path": "libdemo_sms_test_source_plugin.so"
+  },
+  "extension": {
+    "uri": ""
+  },
+  "sa": {
+    "said": 0,
+    "code": 0
+  }
+}
