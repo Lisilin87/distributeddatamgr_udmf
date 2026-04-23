@@ -23,25 +23,16 @@
 #include "logger.h"
 #include "locator_impl.h"
 #include "plugin_export.h"
+#include "text_entity_extractor.h"
 
-namespace OHOS::DataMining::Demo {
+namespace OHOS::DataMining {
 namespace {
 constexpr int32_t E_OK = 0;
 constexpr int32_t E_ERROR = -1;
 constexpr int32_t REVERSE_GEOCODE_MAX_ITEMS = 1;
-
-struct ModelExtractedEntity {
-    std::string type;
-    std::string content;
-    std::string domain;
-    bool required = false;
-};
-
-struct ModelTextEntityResult {
-    std::string inputText;
-    std::string scenario;
-    std::vector<ModelExtractedEntity> entities;
-};
+using OHOS::Msdp::OnScreen::EntityExtractConfig;
+using OHOS::Msdp::OnScreen::EntityExtractErrorCode;
+using OHOS::Msdp::OnScreen::TextEntityResult;
 
 std::shared_ptr<Schema> GetOutputSchema()
 {
@@ -103,39 +94,29 @@ void AppendEntityNode(const std::shared_ptr<RecordBatch> &output, const std::str
     output->Append(row);
 }
 
-bool PredictTextEntities(const std::vector<std::string> &texts, std::vector<ModelTextEntityResult> &results)
+bool PredictTextEntities(const std::vector<std::string> &texts, std::vector<TextEntityResult> &results)
 {
-    /*
-     * Replace this stub with the real interface when the model dependency is
-     * available:
-     *
-     *   auto extractor = OHOS::Msdp::OnScreen::CreateTextEntityExtractor();
-     *   OHOS::Msdp::OnScreen::EntityExtractConfig config;
-     *   config.sceneType = "message";
-     *   if (extractor->Init(config) != EntityExtractErrorCode::OK) { return false; }
-     *   auto ret = extractor->Predict(ctx, texts, results);
-     *   extractor->DeInit();
-     *   return ret == EntityExtractErrorCode::OK;
-     *
-     * The important contract here is vector<string> in and batched results out.
-     */
-    results.clear();
-    results.reserve(texts.size());
-    for (const auto &text : texts) {
-        ModelTextEntityResult result;
-        result.inputText = text;
-        result.scenario = "message";
-        if (!text.empty()) {
-            result.entities.push_back(ModelExtractedEntity {
-                .type = "sms_entity",
-                .content = text,
-                .domain = "message",
-                .required = true,
-            });
-        }
-        results.emplace_back(std::move(result));
+    auto extractor = OHOS::Msdp::OnScreen::CreateTextEntityExtractor();
+    if (extractor == nullptr) {
+        LOG_ERROR("CreateTextEntityExtractor failed");
+        return false;
     }
-    return true;
+
+    EntityExtractConfig config;
+    config.sceneType = "message";
+    const EntityExtractErrorCode initRet = extractor->Init(config);
+    if (initRet != EntityExtractErrorCode::OK) {
+        LOG_ERROR("Init text entity extractor failed, ret:%{public}d", static_cast<int32_t>(initRet));
+        extractor->DeInit();
+        return false;
+    }
+
+    const EntityExtractErrorCode predictRet = extractor->Predict(texts, results);
+    if (predictRet != EntityExtractErrorCode::OK) {
+        LOG_ERROR("Predict text entities failed, ret:%{public}d", static_cast<int32_t>(predictRet));
+    }
+    extractor->DeInit();
+    return predictRet == EntityExtractErrorCode::OK;
 }
 
 std::string BuildAddressText(const std::shared_ptr<OHOS::Location::GeoAddress> &address)
@@ -285,7 +266,7 @@ void EntityExtractOperator::AppendSmsEntityNodes(const std::vector<SmsEntityExtr
         texts.emplace_back(input.text);
     }
 
-    std::vector<ModelTextEntityResult> results;
+    std::vector<TextEntityResult> results;
     if (!PredictTextEntities(texts, results)) {
         LOG_ERROR("text entity extract predict failed");
         return;
