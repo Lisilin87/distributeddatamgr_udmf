@@ -18,17 +18,17 @@
 #include "entity_extract_operator.h"
 
 #include <algorithm>
+#include <list>
 #include <utility>
 
 #include "logger.h"
 #include "locator_impl.h"
+#include "message_parcel.h"
 #include "plugin_export.h"
 #include "text_entity_extractor.h"
 
 namespace OHOS::DataMining {
 namespace {
-constexpr int32_t E_OK = 0;
-constexpr int32_t E_ERROR = -1;
 constexpr int32_t REVERSE_GEOCODE_MAX_ITEMS = 1;
 using OHOS::Msdp::OnScreen::EntityExtractConfig;
 using OHOS::Msdp::OnScreen::EntityExtractErrorCode;
@@ -111,7 +111,8 @@ bool PredictTextEntities(const std::vector<std::string> &texts, std::vector<Text
         return false;
     }
 
-    const EntityExtractErrorCode predictRet = extractor->Predict(texts, results);
+    std::shared_ptr<OHOS::Msdp::OnScreen::ChainContext> chainContext;
+    const EntityExtractErrorCode predictRet = extractor->Predict(chainContext, texts, results);
     if (predictRet != EntityExtractErrorCode::OK) {
         LOG_ERROR("Predict text entities failed, ret:%{public}d", static_cast<int32_t>(predictRet));
     }
@@ -124,19 +125,19 @@ std::string BuildAddressText(const std::shared_ptr<OHOS::Location::GeoAddress> &
     if (address == nullptr) {
         return "";
     }
-    if (!address->m_placeName.empty()) {
-        return address->m_placeName;
+    if (!address->placeName_.empty()) {
+        return address->placeName_;
     }
 
     std::string text;
-    text += address->m_countryName;
-    text += address->m_administrativeArea;
-    text += address->m_subAdministrativeArea;
-    text += address->m_locality;
-    text += address->m_subLocality;
-    text += address->m_roadName;
-    text += address->m_subRoadName;
-    text += address->m_premises;
+    text += address->countryName_;
+    text += address->administrativeArea_;
+    text += address->subAdministrativeArea_;
+    text += address->locality_;
+    text += address->subLocality_;
+    text += address->roadName_;
+    text += address->subRoadName_;
+    text += address->premises_;
     return text;
 }
 
@@ -161,17 +162,16 @@ bool GetAddressByCoordinate(double latitude, double longitude,
         return false;
     }
 
-    OHOS::Location::ReverseGeoCodeRequest locationRequest;
-    locationRequest.latitude = latitude;
-    locationRequest.longitude = longitude;
-    locationRequest.maxItems = REVERSE_GEOCODE_MAX_ITEMS;
-
-    const int32_t ret = locator->GetAddressByCoordinate(locationRequest, addresses);
-    if (ret != E_OK) {
-        LOG_WARN("GetAddressByCoordinate failed, ret:%{public}d, latitude:%{public}f, longitude:%{public}f",
-            ret, latitude, longitude);
+    OHOS::MessageParcel data;
+    if (!data.WriteDouble(latitude) || !data.WriteDouble(longitude) ||
+        !data.WriteInt32(REVERSE_GEOCODE_MAX_ITEMS)) {
+        LOG_ERROR("GetAddressByCoordinate failed: write request parcel failed");
         return false;
     }
+
+    std::list<std::shared_ptr<OHOS::Location::GeoAddress>> replyList;
+    locator->GetAddressByCoordinate(data, replyList);
+    addresses.assign(replyList.begin(), replyList.end());
     return !addresses.empty();
 }
 
@@ -214,12 +214,12 @@ int32_t EntityExtractOperator::Process(std::shared_ptr<Context> context,
     std::shared_ptr<RecordBatch> input, std::shared_ptr<AsyncNotifier> notifier)
 {
     if (notifier == nullptr) {
-        return E_ERROR;
+        return Status::E_ERROR;
     }
 
     auto output = RecordBatch::Create(GetOutputSchema());
     if (output == nullptr) {
-        return E_ERROR;
+        return Status::E_ERROR;
     }
 
     std::vector<SmsEntityExtractInput> smsInputs;
@@ -242,7 +242,7 @@ int32_t EntityExtractOperator::Process(std::shared_ptr<Context> context,
     AppendSmsEntityNodes(smsInputs, output);
     LOG_INFO("entity extract operator output %{public}d rows", output->Count());
     notifier->Notify(context, "demo.entity.nodes", output);
-    return E_OK;
+    return Status::E_OK;
 }
 
 void EntityExtractOperator::CollectSmsInput(int32_t rowIndex, const std::shared_ptr<Record> &row,
@@ -315,6 +315,6 @@ std::shared_ptr<PluginModule> BuildEntityExtractOperatorModule()
     return module;
 }
 
-} // namespace OHOS::DataMining::Demo
+} // namespace OHOS::DataMining
 
-DATA_MINING_REGISTER_MODULE(OHOS::DataMining::Demo::BuildEntityExtractOperatorModule)
+DATA_MINING_REGISTER_MODULE(OHOS::DataMining::BuildEntityExtractOperatorModule)

@@ -139,6 +139,7 @@ ohos_shared_library("demo_entity_node_operator_plugin") {
   external_deps = [
     "c_utils:utils",
     "hilog:libhilog",
+    "ipc:ipc_core",
     "location:locator_standard",
   ]
 

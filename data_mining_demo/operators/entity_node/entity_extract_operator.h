@@ -24,7 +24,7 @@
 #include "operator.h"
 #include "record_batch.h"
 
-namespace OHOS::DataMining::Demo {
+namespace OHOS::DataMining {
 
 struct SmsEntityExtractInput {
     int32_t rowIndex = -1;
@@ -52,8 +52,6 @@ private:
         const std::shared_ptr<RecordBatch> &output) const;
 };
 
-std::shared_ptr<PluginModule> BuildEntityExtractOperatorModule();
-
-} // namespace OHOS::DataMining::Demo
+} // namespace OHOS::DataMining
 
 #endif // DATA_MINING_DEMO_ENTITY_EXTRACT_OPERATOR_H
