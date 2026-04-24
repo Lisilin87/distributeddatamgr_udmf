@@ -19,10 +19,12 @@
 
 #include <algorithm>
 #include <list>
+#include <string>
 #include <utility>
 
 #include "logger.h"
 #include "locator_impl.h"
+#include "locator_proxy.h"
 #include "message_parcel.h"
 #include "plugin_export.h"
 #include "text_entity_extractor.h"
@@ -33,6 +35,11 @@ constexpr int32_t REVERSE_GEOCODE_MAX_ITEMS = 1;
 using OHOS::Msdp::OnScreen::EntityExtractConfig;
 using OHOS::Msdp::OnScreen::EntityExtractErrorCode;
 using OHOS::Msdp::OnScreen::TextEntityResult;
+
+std::u16string ToUtf16(const std::string &text)
+{
+    return std::u16string(text.begin(), text.end());
+}
 
 std::shared_ptr<Schema> GetOutputSchema()
 {
@@ -163,8 +170,16 @@ bool GetAddressByCoordinate(double latitude, double longitude,
     }
 
     OHOS::MessageParcel data;
-    if (!data.WriteDouble(latitude) || !data.WriteDouble(longitude) ||
-        !data.WriteInt32(REVERSE_GEOCODE_MAX_ITEMS)) {
+    static const std::string locale = "";
+    static const std::string transId = "";
+    static const std::string country = "";
+    if (!data.WriteInterfaceToken(OHOS::Location::LocatorProxy::GetDescriptor()) ||
+        !data.WriteString16(ToUtf16(locale)) ||
+        !data.WriteDouble(latitude) ||
+        !data.WriteDouble(longitude) ||
+        !data.WriteInt32(REVERSE_GEOCODE_MAX_ITEMS) ||
+        !data.WriteString16(ToUtf16(transId)) ||
+        !data.WriteString16(ToUtf16(country))) {
         LOG_ERROR("GetAddressByCoordinate failed: write request parcel failed");
         return false;
     }
